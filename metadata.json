@@ -1,0 +1,5 @@
+{
+  "name": "BearClaw Agentic Hub",
+  "description": "A locally-deployed agentic team hub modeled on an OpenClaw-style orchestration architecture.",
+  "requestFramePermissions": []
+}

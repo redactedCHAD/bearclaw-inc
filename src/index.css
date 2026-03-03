@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-press: "Press Start 2P", monospace;
+  --font-vt323: "VT323", monospace;
+  --font-ibm: "IBM Plex Mono", monospace;
+
+  --color-floor-blue: #C2CEDF;
+  --color-floor-dark: #A8B8CE;
+  --color-partition-bg: #D9E4F0;
+  --color-partition-border: #AAC0D8;
+  --color-desk-tan: #E2D5BE;
+  --color-desk-shadow: #C4B49A;
+  --color-bear-mid: #9A6E45;
+  --color-bear-dark: #6E4820;
+  --color-bear-light: #C49060;
+  --color-wood-brown: #8C5E38;
+  --color-plant-green: #5A8A4A;
+  --color-plant-dark: #3D6030;
+  --color-water-blue: #5880A8;
+  --color-glass-tint: rgba(180, 210, 235, 0.45);
+  --color-samurai-dark: #2A2A3A;
+  --color-patagonia-teal: #4A9080;
+  --color-hoodie-gray: #8890A0;
+
+  --color-bg-primary: #B8C8DC;
+  --color-bg-surface: #D4E0EE;
+  --color-bg-raised: #DFE9F5;
+  --color-border-subtle: #9AAFCB;
+  --color-border-strong: #6888AA;
+  --color-text-primary: #1E2840;
+  --color-text-secondary: #3A5070;
+  --color-text-muted: #6888A8;
+  --color-accent-green: #4A8A5A;
+  --color-accent-amber: #C88020;
+  --color-accent-red: #B84040;
+  --color-accent-blue: #4060A8;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-primary);
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.03) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.03) 75%);
+    background-size: 8px 8px;
+    color: var(--color-text-primary);
+    font-family: var(--font-ibm);
+    /* Disable smooth scrolling and anti-aliasing for pixel art feel */
+    -webkit-font-smoothing: none;
+  }
+}
+
+@layer components {
+  .pixel-shadow {
+    box-shadow: 4px 4px 0 var(--color-border-strong);
+  }
+  .pixel-shadow-sm {
+    box-shadow: 2px 2px 0 var(--color-border-strong);
+  }
+  .pixel-shadow-subtle {
+    box-shadow: 4px 4px 0 var(--color-border-subtle);
+  }
+  .pixel-shadow-wood {
+    box-shadow: 4px 4px 0 var(--color-bear-dark);
+  }
+  .pixel-shadow-inset {
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.12);
+  }
+  
+  .btn {
+    @apply font-press text-[7px] tracking-[0.1em] px-4 py-2.5 border-2 cursor-pointer uppercase leading-none transition-transform duration-75;
+  }
+  .btn:active {
+    transform: translate(3px, 3px) !important;
+    box-shadow: none !important;
+  }
+  .btn-primary {
+    @apply bg-bear-mid text-desk-tan border-bear-dark;
+    box-shadow: 3px 3px 0 var(--color-bear-dark);
+  }
+  .btn-primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-bear-dark);
+  }
+  .btn-secondary {
+    @apply bg-bg-surface text-text-primary border-border-strong;
+    box-shadow: 3px 3px 0 var(--color-border-strong);
+  }
+  .btn-secondary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-border-strong);
+  }
+  
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 font-press text-[6px] tracking-[0.1em] border-2 uppercase;
+  }
+  .badge::before {
+    content: '●';
+    font-size: 8px;
+    animation: pulse 2s infinite;
+  }
+  .badge-running {
+    @apply bg-accent-green/15 text-accent-green border-accent-green;
+  }
+  .badge-idle {
+    @apply bg-text-muted/20 text-text-muted border-border-subtle;
+  }
+  .badge-error {
+    @apply bg-accent-red/15 text-accent-red border-accent-red;
+  }
+  .badge-queued {
+    @apply bg-accent-amber/15 text-accent-amber border-accent-amber;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  
+  @keyframes progressAnim {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+  .progress-fill {
+    animation: progressAnim 2s ease-in-out infinite alternate;
+  }
+
+  .pixel-input {
+    @apply w-full bg-bg-primary border-2 border-border-strong px-3 py-2.5 font-ibm text-[13px] text-text-primary outline-none transition-colors;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.12);
+  }
+  .pixel-input:focus {
+    @apply border-bear-mid;
+  }
+  .pixel-input::placeholder {
+    @apply text-text-muted;
+  }
+}
